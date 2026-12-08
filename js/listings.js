@@ -50,10 +50,10 @@ window.LISTINGS = [
       }
     ],
     surroundings: "מושב שדה דוד נמצא בתחום המועצה האזורית חבל לכיש, בקרבת קריית גת, אשקלון ושדרות. לפי התיאור המקורי, במושב קיימים חיי קהילה, גני ילדים, מכולת ובית כנסת.",
-    image: "assets/listings/sde-david-kitchen.png",
+    image: "assets/listings/sde-david-kitchen.jpg",
     imageAlt: "מטבח בבית פרטי במושב שדה דוד",
     images: [
-      { src: "assets/listings/sde-david-kitchen.png", alt: "מטבח בבית פרטי במושב שדה דוד" }
+      { src: "assets/listings/sde-david-kitchen.jpg", alt: "מטבח בבית פרטי במושב שדה דוד" }
     ],
     status: "",
     demo: false,
@@ -109,10 +109,10 @@ window.LISTINGS = [
       }
     ],
     surroundings: "הנכס נמצא במושב צלפון, סמוך למחלף לטרון בכביש 1 ולמחלף שורק בכביש 6. לפי התיאור שסופק, הוא נמצא בקרבת מודיעין, רחובות, רמלה ובית שמש.",
-    image: "assets/listings/tzelafon-living.png",
+    image: "assets/listings/tzelafon-living.jpg",
     imageAlt: "סלון בבית פרטי במושב צלפון",
     images: [
-      { src: "assets/listings/tzelafon-living.png", alt: "סלון בבית פרטי במושב צלפון" }
+      { src: "assets/listings/tzelafon-living.jpg", alt: "סלון בבית פרטי במושב צלפון" }
     ],
     status: "",
     demo: false,

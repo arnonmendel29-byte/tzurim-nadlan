@@ -64,7 +64,7 @@
   .site-footer.pm-foot-in > *:nth-child(3) { transition-delay: .24s; }
 }
 @media (max-width: 860px) {
-  .pm-arch { width: 120vw; inset-inline-start: -30vw; opacity: .5; }
+  .pm-arch { width: 100%; inset-inline-start: 0; opacity: .4; }
   .pm-sline { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .pm-sweep { display: none; } }

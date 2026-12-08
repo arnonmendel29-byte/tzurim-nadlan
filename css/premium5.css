@@ -32,3 +32,85 @@
 /* Card/item reveal: opacity only (no rise) */
 .pm-item { transform: none; }
 .pm-item:not(.is-shown) { transform: none !important; }
+
+/* Phones and small tablets: timeline stays inside the screen, scroll stays cheap */
+@media (max-width: 1023px) {
+  html, body { overflow-x: clip; }
+
+  .section,
+  main > .reveal,
+  main > .contact.reveal {
+    content-visibility: visible;
+  }
+
+  .about-portrait .pm-frame img,
+  .listing img,
+  .pm-mag,
+  .scroll-stack-card {
+    will-change: auto;
+    transform: none;
+  }
+
+  .listing img,
+  .about-portrait .pm-frame img {
+    transition: none;
+  }
+
+  .timeline {
+    margin-top: 2rem;
+  }
+
+  .timeline-rail {
+    inset-inline: auto;
+    inset-inline-start: 0.4rem;
+    top: 0.45rem;
+    bottom: 0.45rem;
+    width: 2px;
+    height: auto;
+  }
+
+  .timeline-rail::after { display: none; }
+
+  .timeline-rail-progress {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--gold-soft), var(--gold));
+    transform: scaleY(var(--timeline-progress, 0));
+    transform-origin: top center;
+  }
+
+  .timeline .steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+    padding-top: 0;
+    padding-inline-start: 1.7rem;
+  }
+
+  .timeline .steps li,
+  .timeline .steps li:first-child,
+  .timeline .steps li:hover {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: start;
+    transform: none;
+  }
+
+  .timeline-dot,
+  .timeline-dot.is-lit {
+    position: absolute;
+    top: 0.28rem;
+    inset-inline-start: -1.7rem;
+    margin: 0;
+    transform: none;
+  }
+
+  .timeline .step-index,
+  .timeline .steps h3,
+  .timeline .steps p {
+    text-align: start;
+  }
+
+  .timeline .steps h3 { margin-top: 0.15rem; }
+}

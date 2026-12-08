@@ -47,7 +47,7 @@
   if (io) revs.forEach(function (el) { io.observe(el); });
   else revs.forEach(function (el) { el.classList.add('pm-drawn', 'pm-revealed', 'pm-foot-in'); });
 
-  if (reduce) return;
+  if (reduce || matchMedia('(max-width: 1023px)').matches) return;
 
   /* Scroll-linked: progress lines, image parallax, hero art drift */
   var ticking = false, arch = document.querySelector('.pm-arch');

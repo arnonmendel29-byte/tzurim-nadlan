@@ -3,6 +3,7 @@
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var phone = window.matchMedia("(max-width: 1023px)").matches;
   var root = document.documentElement;
   var header = document.querySelector(".site-header");
   var hero = document.querySelector(".hero");
@@ -32,7 +33,7 @@
     }
     lastY = y;
 
-    if (!reduce && hero) {
+    if (!reduce && !phone && hero) {
       var h = hero.offsetHeight || 1;
       if (y < h * 1.2) {
         hero.style.setProperty("--pm-hero-shift", (y * 0.25).toFixed(1) + "px");

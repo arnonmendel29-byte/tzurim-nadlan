@@ -50,7 +50,7 @@
   document.querySelectorAll('#services .service-list li, #fit .fit-list article, #questions .check-list article')
     .forEach(function (el) { rows.observe(el); });
 
-  if (reduce || !fit) return;
+  if (reduce || !fit || matchMedia('(max-width: 1023px)').matches) return;
   var nums = fit.querySelectorAll('.fit-list article'), ticking = false;
   function upd() {
     ticking = false; var vh = innerHeight;

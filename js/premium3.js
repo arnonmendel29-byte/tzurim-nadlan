@@ -2,8 +2,9 @@
   var doc = document.documentElement;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* Preloader (JS-injected, so no-JS users never see it) */
-  if (!reduce) {
+  /* Preloader (JS-injected, so no-JS users never see it). Skipped on phones so the page paints immediately. */
+  var phone = matchMedia('(max-width: 1023px)').matches;
+  if (!reduce && !phone) {
     doc.classList.add('pm-loading');
     var L = document.createElement('div'); L.className = 'pm-loader'; L.setAttribute('aria-hidden', 'true');
     L.innerHTML = '<img src="assets/logo.png" alt=""><i></i>';
