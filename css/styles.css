@@ -252,8 +252,6 @@ a {
   top: 0;
   z-index: 40;
   background: rgba(8, 21, 44, 0.72);
-  backdrop-filter: blur(18px) saturate(1.2);
-  -webkit-backdrop-filter: blur(18px) saturate(1.2);
   border-bottom: 1px solid transparent;
   transition: border-color var(--ease), background-color var(--ease);
 }
