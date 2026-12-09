@@ -1,0 +1,409 @@
+/* ===== Hero: white ground, blue house =====
+   A white house-shaped frame holds the portrait, a navy house sits behind it,
+   and a thin blue line draws the outline. The house stands on the navy line
+   where the next section begins. */
+
+.hero.hx {
+  --hx-navy: #0b1f44;
+  --hx-navy-2: #16386f;
+  --hx-blue: #2459a8;
+  --hx-blue-soft: #dfe8f5;
+  --hx-ink: #0b1f44;
+  --hx-text: #4a5b72;
+  color-scheme: light;
+  background:
+    radial-gradient(ellipse 46% 62% at 22% 70%, #e6eef9 0%, rgba(230, 238, 249, 0) 72%),
+    linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
+  padding-bottom: 0;
+}
+
+/* Old hero layers (grid, glows, gold skyline) are off here */
+.hero.hx::before,
+.hero.hx::after,
+.hero.hx .pm-arch,
+.hero.hx .pm-sweep,
+.hero.hx .hero-glow {
+  display: none !important;
+}
+
+/* Faint floor plan in the open corner above the house */
+.hx-plan {
+  position: absolute;
+  z-index: 0;
+  right: -70px;
+  bottom: -90px;
+  width: clamp(260px, 30vw, 440px);
+  height: auto;
+  fill: none;
+  stroke: var(--hx-blue);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.hx-plan .hx-plan-soft {
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+
+.hero.hx .hero-grid {
+  position: relative;
+  z-index: 1;
+  align-items: end;
+}
+
+.hero.hx .hero-copy {
+  align-self: center;
+  padding-block: clamp(2rem, 6vh, 4rem);
+}
+
+/* Headline */
+.hero.hx h1 {
+  max-width: none;
+  color: var(--hx-ink);
+  font-size: clamp(2.6rem, 4.1vw, 4.3rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.hero.hx h1 span {
+  display: block;
+}
+
+.hero.hx .hx-l2 {
+  margin-top: 0.08em;
+  color: var(--hx-blue);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+.hero.hx .hero-lead {
+  max-width: 33rem;
+  margin-top: 1.5rem;
+  text-wrap: balance;
+  padding-top: 1.5rem;
+  border-top: 1px solid #d9e2ee;
+  color: var(--hx-text);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* Actions */
+.hero.hx .hero-actions {
+  align-items: center;
+  gap: 1.75rem;
+  margin-top: 2rem;
+}
+
+.hero.hx .hx-btn {
+  min-height: 3.4rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  background: linear-gradient(180deg, var(--hx-navy-2) 0%, var(--hx-navy) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 14px 30px -12px rgba(11, 31, 68, 0.55);
+  font-weight: 500;
+}
+
+.hero.hx .hx-btn:hover {
+  color: #fff;
+  background: linear-gradient(180deg, #2a5aa3 0%, var(--hx-navy-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 18px 36px -12px rgba(36, 89, 168, 0.6);
+}
+
+.hero.hx .hx-btn .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.hx-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.4rem;
+  color: var(--hx-ink);
+  font-weight: 500;
+  text-decoration: none;
+  background: linear-gradient(var(--hx-blue), var(--hx-blue)) no-repeat right bottom / 100% 1px;
+  transition: background-size 260ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms;
+}
+
+.hx-link span {
+  color: var(--hx-blue);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hx-link:hover {
+  color: var(--hx-blue);
+  background-size: 35% 1px;
+}
+
+.hx-link:hover span {
+  transform: translateX(-4px);
+}
+
+.hx-link:focus-visible,
+.hero.hx .hx-btn:focus-visible {
+  outline: 2px solid var(--hx-blue);
+  outline-offset: 4px;
+}
+
+/* ===== The house ===== */
+.hx-house {
+  --roof: 26%;
+  --shape: polygon(0 100%, 0 var(--roof), 50% 0, 100% var(--roof), 100% 100%);
+  position: relative;
+  justify-self: start;
+  width: min(100%, clamp(300px, 32vw, 470px));
+  aspect-ratio: 100 / 130;
+  margin: 0 0 0 clamp(1.5rem, 3vw, 2.5rem);
+  margin-top: 2.5rem;
+  line-height: 0;
+}
+
+/* Navy house behind, shifted out and up */
+.hx-back {
+  position: absolute;
+  inset: 0;
+  transform: translate(-9%, -7%);
+  clip-path: var(--shape);
+  background:
+    linear-gradient(115deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, var(--hx-navy-2) 0%, var(--hx-navy) 70%);
+}
+
+/* White house with the portrait (the photo's white background blends in) */
+.hx-frame {
+  position: absolute;
+  inset: 0;
+  clip-path: var(--shape);
+  background: #fff;
+  filter: drop-shadow(0 0 0 transparent);
+}
+
+.hx-house::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 30% 10% 0 10%;
+  background: rgba(11, 31, 68, 0.22);
+  filter: blur(36px);
+  pointer-events: none;
+}
+
+.hx-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform: translateY(6%) scale(1.12);
+  transform-origin: 50% 0%;
+}
+
+/* Blue outline that draws the house */
+.hx-outline {
+  position: absolute;
+  inset: -4.5% -5.5% 0 -5.5%;
+  width: 111%;
+  height: 104.5%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--hx-blue);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+
+.hx-outline path {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Name plate on the house */
+.hx-plate {
+  position: absolute;
+  z-index: 2;
+  right: -12%;
+  bottom: 9%;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.7rem;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 18px 40px -16px rgba(11, 31, 68, 0.45), 0 0 0 1px rgba(11, 31, 68, 0.06);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.hx-plate img {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 9px;
+  flex: none;
+}
+
+.hx-plate strong {
+  display: block;
+  color: var(--hx-ink);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.hx-plate small {
+  display: block;
+  color: var(--hx-text);
+  font-size: 0.8rem;
+}
+
+/* ===== Motion ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .hx-outline path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: hx-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.35s forwards;
+  }
+
+  .hx-back {
+    animation: hx-back-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  .hx-frame,
+  .hx-house::after {
+    animation: hx-rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hx-plate {
+    animation: hx-plate-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+  }
+
+  .hx-plan {
+    animation: hx-fade 1.6s ease 0.4s both;
+  }
+}
+
+@keyframes hx-draw { to { stroke-dashoffset: 0; } }
+@keyframes hx-rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes hx-back-in { from { opacity: 0; transform: translate(0, 0); } to { opacity: 1; transform: translate(-9%, -7%); } }
+@keyframes hx-plate-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes hx-fade { from { opacity: 0; } to { opacity: 0.1; } }
+
+/* ===== Desktop ===== */
+@media (min-width: 861px) {
+  .hero.hx {
+    align-items: stretch;
+    padding-top: 0;
+  }
+
+  .hero.hx > .container {
+    display: grid;
+  }
+
+  .hero.hx h1 span {
+    white-space: nowrap;
+  }
+
+  .hero.hx .hero-grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}
+
+/* ===== Phone and tablet ===== */
+@media (max-width: 860px) {
+  .hero.hx {
+    padding-top: 2.25rem;
+    background:
+      radial-gradient(ellipse 90% 40% at 50% 92%, #e3ecf8 0%, rgba(227, 236, 248, 0) 75%),
+      linear-gradient(180deg, #ffffff 0%, #f4f8fc 100%);
+  }
+
+  .hero.hx .hero-grid {
+    gap: 0.5rem;
+  }
+
+  .hero.hx .hero-copy {
+    padding-block: 0;
+  }
+
+  .hero.hx h1 {
+    font-size: clamp(2.15rem, 9.6vw, 3rem);
+  }
+
+  .hero.hx .hero-lead {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    font-size: 1.02rem;
+  }
+
+  .hero.hx .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+
+  .hero.hx .hx-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hx-link {
+    align-self: center;
+  }
+
+  .hx-plan {
+    left: auto;
+    right: -40px;
+    top: auto;
+    bottom: 34%;
+    width: 260px;
+    opacity: 0.1;
+  }
+
+  .hx-house {
+    justify-self: center;
+    width: min(72vw, 300px);
+    margin: 3rem 0 0;
+    transform: translateX(3%);
+  }
+
+  .hx-plate {
+    right: auto;
+    left: 50%;
+    bottom: 6%;
+    transform: translateX(-50%);
+    padding: 0.55rem 0.9rem 0.55rem 0.55rem;
+  }
+
+  .hx-plate img {
+    width: 2.2rem;
+    height: 2.2rem;
+  }
+
+  .hx-plate small {
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .hx-plate {
+    animation-name: hx-plate-in-m;
+  }
+
+  @keyframes hx-plate-in-m {
+    from { opacity: 0; transform: translate(-50%, 12px); }
+    to { opacity: 1; transform: translateX(-50%); }
+  }
+}
